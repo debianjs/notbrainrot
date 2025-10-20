@@ -1,0 +1,76 @@
+local pl=game:GetService("Players")
+local lp=pl.LocalPlayer local uis=game:GetService("UserInputService")
+local rs=game:GetService("RunService")local ts=game:GetService("TweenService")
+local rps=game:GetService("ReplicatedStorage")
+if game.PlaceId~=14184086618 and game.PlaceId~=11520107397 then print("NotBrainrot: Wrong game detected. This script only works for Steal A Brainrot!")return end
+local bPos=nil local mVis=true local tping=false local nclipOn=false
+local nbGUI=Instance.new("ScreenGui")nbGUI.Name="NotBrainrotGUI"nbGUI.ResetOnSpawn=false
+nbGUI.Parent=game:GetService("CoreGui")local mF=Instance.new("Frame")mF.Name="MainFrame"
+mF.Size=UDim2.new(0,300,0,200)mF.Position=UDim2.new(0.5,-150,0.5,-100)
+mF.BackgroundColor3=Color3.fromRGB(30,30,30)mF.BorderSizePixel=0 mF.Active=true mF.Draggable=true
+mF.Parent=nbGUI local tBar=Instance.new("Frame")tBar.Name="TitleBar"
+tBar.Size=UDim2.new(1,0,0,30)tBar.BackgroundColor3=Color3.fromRGB(40,40,40)tBar.BorderSizePixel=0
+tBar.Parent=mF local tText=Instance.new("TextLabel")tText.Name="TitleText"
+tText.Size=UDim2.new(0.7,0,1,0)tText.Position=UDim2.new(0,10,0,0)tText.BackgroundTransparency=1
+tText.Text="NotBrainrot v1.0"tText.Font=Enum.Font.SourceSansBold tText.TextColor3=Color3.fromRGB(255,255,255)
+tText.TextSize=18 tText.TextXAlignment=Enum.TextXAlignment.Left tText.Parent=tBar
+local minBtn=Instance.new("TextButton")minBtn.Name="MinimizeButton"minBtn.Size=UDim2.new(0,30,0,30)
+minBtn.Position=UDim2.new(1,-30,0,0)minBtn.BackgroundColor3=Color3.fromRGB(40,40,40)minBtn.BorderSizePixel=0
+minBtn.Text="-"minBtn.Font=Enum.Font.SourceSansBold minBtn.TextColor3=Color3.fromRGB(255,255,255)
+minBtn.TextSize=24 minBtn.Parent=tBar local cFrame=Instance.new("Frame")cFrame.Name="ContentFrame"
+cFrame.Size=UDim2.new(1,0,1,-30)cFrame.Position=UDim2.new(0,0,0,30)
+cFrame.BackgroundColor3=Color3.fromRGB(30,30,30)cFrame.BorderSizePixel=0 cFrame.Parent=mF
+local sBBtn=Instance.new("TextButton")sBBtn.Name="SetBaseButton"sBBtn.Size=UDim2.new(0.9,0,0,40)
+sBBtn.Position=UDim2.new(0.05,0,0.1,0)sBBtn.BackgroundColor3=Color3.fromRGB(60,60,60)sBBtn.BorderSizePixel=0
+sBBtn.Text="Set Base Position"sBBtn.Font=Enum.Font.SourceSansBold sBBtn.TextColor3=Color3.fromRGB(255,255,255)
+sBBtn.TextSize=16 sBBtn.Parent=cFrame local tpBtn=Instance.new("TextButton")tpBtn.Name="TeleportButton"
+tpBtn.Size=UDim2.new(0.9,0,0,40)tpBtn.Position=UDim2.new(0.05,0,0.4,0)
+tpBtn.BackgroundColor3=Color3.fromRGB(60,60,60)tpBtn.BorderSizePixel=0
+tpBtn.Text="Teleport to Base with Brainrot"tpBtn.Font=Enum.Font.SourceSansBold
+tpBtn.TextColor3=Color3.fromRGB(255,255,255)tpBtn.TextSize=16 tpBtn.Parent=cFrame
+local sLabel=Instance.new("TextLabel")sLabel.Name="StatusLabel"sLabel.Size=UDim2.new(0.9,0,0,30)
+sLabel.Position=UDim2.new(0.05,0,0.7,0)sLabel.BackgroundTransparency=1 sLabel.Text="Status: Ready"
+sLabel.Font=Enum.Font.SourceSans sLabel.TextColor3=Color3.fromRGB(200,200,200)
+sLabel.TextSize=14 sLabel.TextXAlignment=Enum.TextXAlignment.Left sLabel.Parent=cFrame
+local function upStat(t)sLabel.Text="Status: "..t end
+local function hasBr()local c=lp.Character if not c then return false end
+for _,i in pairs(c:GetChildren())do if i:IsA("Tool")and i.Name:find("Brainrot")then return true end end
+local bp=lp:FindFirstChild("Backpack")if bp then for _,i in pairs(bp:GetChildren())do
+if i:IsA("Tool")and i.Name:find("Brainrot")then return true end end end return false end
+local function enNoclip()nclipOn=true rs:BindToRenderStep("Noclip",0,function()
+if lp.Character then for _,p in pairs(lp.Character:GetDescendants())do
+if p:IsA("BasePart")then p.CanCollide=false end end end end)end
+local function disNoclip()nclipOn=false rs:UnbindFromRenderStep("Noclip")
+if lp.Character then for _,p in pairs(lp.Character:GetDescendants())do
+if p:IsA("BasePart")then p.CanCollide=true end end end end
+local function bypassAC()
+local oNc;oNc=hookmetamethod(game,"__namecall",function(s,...)
+local a={...}local m=getnamecallmethod()
+if m=="FireServer"and s.Name:find("Security")or s.Name:find("Check")or s.Name:find("Anti")then
+return wait(9e9)end return oNc(s,...)end)
+for _,v in pairs(getgc(true))do if type(v)=="table"and rawget(v,"checkVelocity")then
+v.checkVelocity=function()return true end end end end
+local function tpToBase()if not bPos then upStat("Error: Base position not set!")return end
+if not hasBr()then upStat("No Brainrot detected in inventory!")return end
+if tping then return end tping=true upStat("Teleporting to base...")enNoclip()bypassAC()
+local c=lp.Character if c and c:FindFirstChild("HumanoidRootPart")then
+local hrp=c.HumanoidRootPart local tInfo=TweenInfo.new(1,Enum.EasingStyle.Quad,Enum.EasingDirection.Out)
+local tw=ts:Create(hrp,tInfo,{CFrame=CFrame.new(bPos)})tw:Play()
+tw.Completed:Connect(function()wait(0.5)disNoclip()tping=false upStat("Teleported successfully!")end)
+else disNoclip()tping=false upStat("Teleport failed - character not found!")end end
+sBBtn.MouseButton1Click:Connect(function()local c=lp.Character
+if c and c:FindFirstChild("HumanoidRootPart")then bPos=c.HumanoidRootPart.Position
+upStat("Base position set!")else upStat("Failed to set base position!")end end)
+tpBtn.MouseButton1Click:Connect(tpToBase)
+minBtn.MouseButton1Click:Connect(function()if mVis then cFrame.Visible=false
+mF.Size=UDim2.new(0,300,0,30)minBtn.Text="+"else cFrame.Visible=true
+mF.Size=UDim2.new(0,300,0,200)minBtn.Text="-"end mVis=not mVis end)
+bypassAC()upStat("Ready - Set your base position first")
+uis.InputBegan:Connect(function(i,g)if not g then if i.KeyCode==Enum.KeyCode.F then
+tpToBase()end if i.KeyCode==Enum.KeyCode.H then nbGUI.Enabled=not nbGUI.Enabled end end end)
+local oldindex=nil;oldindex=hookmetamethod(game,"__index",function(self,idx)
+if self==lp and idx=="Character"and tping then return nil end return oldindex(self,idx)end)
+for i=1,3 do coroutine.wrap(function()while wait(math.random()*2)do
+if lp.Character and tping then for _,v in pairs(lp.Character:GetDescendants())do
+if v:IsA("BasePart")then v.Velocity=Vector3.new(math.random(-10,10),math.random(-10,10),math.random(-10,10))end
+end end end end)()end
