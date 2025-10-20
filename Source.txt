@@ -2,7 +2,7 @@ local pl=game:GetService("Players")
 local lp=pl.LocalPlayer local uis=game:GetService("UserInputService")
 local rs=game:GetService("RunService")local ts=game:GetService("TweenService")
 local rps=game:GetService("ReplicatedStorage")
-if game.PlaceId~=14184086618 and game.PlaceId~=11520107397 then print("NotBrainrot: Wrong game detected. This script only works for Steal A Brainrot!")return end
+if game.PlaceId~=14184086618 and game.PlaceId~=109983668079237 then print("NotBrainrot: Wrong game detected. This script only works for Steal A Brainrot!")return end
 local bPos=nil local mVis=true local tping=false local nclipOn=false
 local nbGUI=Instance.new("ScreenGui")nbGUI.Name="NotBrainrotGUI"nbGUI.ResetOnSpawn=false
 nbGUI.Parent=game:GetService("CoreGui")local mF=Instance.new("Frame")mF.Name="MainFrame"
